@@ -167,6 +167,13 @@ linux-learning-lab/
 
 A estrutura será desenvolvida progressivamente durante a implementação.
 
+## 📖 Documentação
+
+- [Glossário](docs/glossario.md)
+- [Decisões de arquitetura (ADRs)](docs/adr/README.md)
+- [ADM-001 — Criação e gerenciamento de atividades](docs/ADM-001.md)
+- [ADM-002 — Preparação, clonagem e distribuição da VM oficial](docs/ADM-002.md)
+
 ## 🚧 Estado do projeto
 
 **Versão atual:** Planejamento inicial (v0.1.0)
