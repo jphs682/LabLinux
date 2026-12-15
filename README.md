@@ -1,8 +1,8 @@
-# 🐧 Linux Learning Lab
+# 🐧 O LabLinux
 
 **Laboratório virtual para aprendizagem prática de comandos e administração básica do Linux.**
 
-O Linux Learning Lab é um projeto educacional que tem como objetivo proporcionar um ambiente controlado e interativo para o ensino e a prática de comandos Linux através do terminal.
+O LabLinux é um projeto educacional que tem como objetivo proporcionar um ambiente controlado e interativo para o ensino e a prática de comandos Linux através do terminal.
 
 Desenvolvido utilizando Ubuntu Server e Oracle VirtualBox, o laboratório disponibiliza cenários de aprendizagem com arquivos, diretórios e atividades práticas que permitem aos alunos desenvolver habilidades de navegação, criação, organização e gerenciamento de arquivos no sistema operacional Linux.
 
