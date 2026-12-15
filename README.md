@@ -86,19 +86,23 @@ Exemplos de comandos planejados:
 
 ```bash
 labctl ajuda
-labctl status
+labctl situacao
 labctl versao
-labctl usuarios
+labctl participantes
 labctl atividades
 labctl iniciar 01
-labctl verificar 01
+labctl conferir 01
 labctl dicas 01
 labctl pontuacao
 labctl historico
-labctl restaurar 01
+labctl recuperar 01
 ```
 
 Também serão disponibilizados comandos administrativos exclusivos para o professor.
+
+### Padrão de comandos do laboratório
+
+Os subcomandos próprios do `labctl` utilizam nomes em português. O nome `labctl` é mantido, assim como todos os comandos tradicionais do Linux (`ls`, `cd`, `mkdir`, `cp`, `rm` etc.). A lista oficial, as finalidades e as regras de nomenclatura estão em [DOC-001 — Interface de comandos do labctl](Docs/COMANDOS-LABCTL.md).
 
 ## 🔐 Segurança
 
@@ -137,7 +141,7 @@ Exemplos:
 
 ```bash
 labctl restaurar 01
-labctl professor restaurar-tudo
+labctl professor recuperar-tudo
 ```
 
 Também serão utilizados snapshots e backups da máquina virtual para facilitar a recuperação de situações inesperadas.
@@ -169,7 +173,8 @@ A estrutura será desenvolvida progressivamente durante a implementação.
 
 ## 📖 Documentação
 
-- [Glossário](docs/glossario.md)
+- [Glossário](Docs/glossario.md)
+- [DOC-001 — Interface de comandos do labctl](Docs/COMANDOS-LABCTL.md)
 - [Decisões de arquitetura (ADRs)](docs/adr/README.md)
 - [ADM-001 — Criação e gerenciamento de atividades](docs/ADM-001.md)
 - [ADM-002 — Preparação, clonagem e distribuição da VM oficial](docs/ADM-002.md)
