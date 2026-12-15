@@ -212,4 +212,4 @@ Este projeto foi concebido como uma ferramenta de apoio ao ensino de Sistemas Op
 
 ---
 
-**Linux Learning Lab** — Aprender Linux praticando.
+**O LabLinux** — Aprender Linux praticando.
