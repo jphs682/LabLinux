@@ -1,11 +1,11 @@
 DICA 1
-Use pwd para confirmar em qual diretório você está e ls para listar o conteúdo.
+Use pwd para confirmar em qual diretório você está. Use ls e ls -l para explorar os arquivos e diretórios.
 
 DICA 2
-Use ls -l para observar os detalhes dos arquivos. As extensões ajudam a identificar os tipos de arquivo, mas não garantem o formato real do conteúdo.
+Use find para localizar arquivos dentro das subpastas. Observe os nomes e as extensões, mas lembre-se de que alguns arquivos são simulados.
 
 DICA 3
-Use find para localizar arquivos em subdiretórios e compare arquivos que parecem ser cópias com cmp ou diff.
+Crie a estrutura de destino com mkdir -p projeto/imagens projeto/documentos projeto/anotacoes projeto/backup.
 
 DICA 4
-Pratique mkdir, cp e mv em uma área de teste antes de reorganizar os arquivos da atividade.
+Use mv para organizar os arquivos nos diretórios correspondentes. Use cp para criar a cópia de leia-me.txt sem remover o original. Confira com find projeto.
