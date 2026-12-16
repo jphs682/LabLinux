@@ -1,4 +1,4 @@
-# 🐧 O LabLinux
+# 🐧 LabLinux
 
 **Laboratório virtual para aprendizagem prática de comandos e administração básica do Linux.**
 
@@ -102,7 +102,7 @@ Também serão disponibilizados comandos administrativos exclusivos para o profe
 
 ### Padrão de comandos do laboratório
 
-Os subcomandos próprios do `labctl` utilizam nomes em português. O nome `labctl` é mantido, assim como todos os comandos tradicionais do Linux (`ls`, `cd`, `mkdir`, `cp`, `rm` etc.). A lista oficial, as finalidades e as regras de nomenclatura estão em [DOC-001 — Interface de comandos do labctl](Docs/COMANDOS-LABCTL.md).
+Os subcomandos próprios do `labctl` utilizam nomes em português. O nome `labctl` é mantido, assim como todos os comandos tradicionais do Linux (`ls`, `cd`, `mkdir`, `cp`, `rm` etc.). A lista oficial, as finalidades e as regras de nomenclatura estão em [DOC-001 — Interface de comandos do labctl](docs/COMANDOS-LABCTL.md).
 
 ## 🔐 Segurança
 
@@ -140,7 +140,7 @@ O projeto terá mecanismos para restaurar atividades individuais ou todo o labor
 Exemplos:
 
 ```bash
-labctl restaurar 01
+labctl recuperar 01
 labctl professor recuperar-tudo
 ```
 
@@ -148,42 +148,44 @@ Também serão utilizados snapshots e backups da máquina virtual para facilitar
 
 ## 📁 Estrutura do projeto
 
-Estrutura planejada do repositório:
+Estrutura proposta para o repositório, a ser implementada progressivamente:
 
 ```text
-linux-learning-lab/
+LabLinux/
 ├── README.md
 ├── LICENSE
-├── .gitignore
-│
 ├── docs/
-├── config/
-├── scripts/
-├── comandos/
-├── atividades/
-├── verificadores/
-├── modelos/
-├── testes/
-│
+│   ├── adr/
+│   ├── ADM-001.md
+│   ├── ADM-002.md
+│   ├── ADM-003.md
+│   ├── COMANDOS-LABCTL.md
+│   └── glossario.md
+├── bin/                 # labctl e labctl-root (previstos)
+├── scripts/             # automações (previstas)
+├── modelos/             # cenários 01 a 20 (previstos)
+├── config/              # configurações (previstas)
+├── testes/              # testes automatizados (previstos)
 └── .github/
-    └── workflows/
+    └── workflows/       # integração contínua (prevista)
 ```
 
-A estrutura será desenvolvida progressivamente durante a implementação.
+A estrutura acima representa a arquitetura aprovada para a próxima etapa. Os diretórios de implementação serão criados conforme o desenvolvimento avançar.
 
 ## 📖 Documentação
 
-- [Glossário](Docs/glossario.md)
-- [DOC-001 — Interface de comandos do labctl](Docs/COMANDOS-LABCTL.md)
-- [Decisões de arquitetura (ADRs)](docs/adr/README.md)
+- [Glossário](docs/glossario.md)
+- [DOC-001 — Interface de comandos do labctl](docs/COMANDOS-LABCTL.md)
+- [Índice das decisões de arquitetura (ADRs)](docs/adr/README.md)
 - [ADM-001 — Criação e gerenciamento de atividades](docs/ADM-001.md)
 - [ADM-002 — Preparação, clonagem e distribuição da VM oficial](docs/ADM-002.md)
+- [ADM-003 — Mudanças de arquitetura do LabLinux](docs/ADM-003.md)
 
 ## 🚧 Estado do projeto
 
-**Versão atual:** Planejamento inicial (v0.1.0)
+**Versão atual:** planejamento inicial (v0.1.0).
 
-O projeto encontra-se em fase de planejamento e estruturação.
+O projeto encontra-se em fase de planejamento e estruturação. A documentação e a arquitetura estão sendo organizadas antes do início da implementação funcional.
 
 ### Funcionalidades previstas
 
@@ -212,4 +214,4 @@ Este projeto foi concebido como uma ferramenta de apoio ao ensino de Sistemas Op
 
 ---
 
-**O LabLinux** — Aprender Linux praticando.
+**LabLinux** — Aprender Linux praticando.
