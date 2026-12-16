@@ -1,0 +1,11 @@
+DICA 1
+Use pwd para confirmar em qual diretório você está e ls para listar o conteúdo.
+
+DICA 2
+Use ls -l para observar os detalhes dos arquivos. As extensões ajudam a identificar os tipos de arquivo, mas não garantem o formato real do conteúdo.
+
+DICA 3
+Use find para localizar arquivos em subdiretórios e compare arquivos que parecem ser cópias com cmp ou diff.
+
+DICA 4
+Pratique mkdir, cp e mv em uma área de teste antes de reorganizar os arquivos da atividade.
