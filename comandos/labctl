@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+VERSION="0.1.0"
+LAB_ROOT="\${HOME}/linux-learning-lab"
+WORK_DIR="\${LAB_ROOT}/atividade-01"
+MARKER=".linux-learning-lab-workspace"
+SCRIPT_DIR="$(cd -- "$(dirname -- "\${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd -- "\${SCRIPT_DIR}/.." && pwd)"
+VERIFIER="\${REPO_ROOT}/verificadores/01.sh"
+
+usage() {
+  cat <<'EOF'
+Linux Learning Lab — labctl
+Uso:
+  bash comandos/labctl ajuda
+  bash comandos/labctl versao
+  bash comandos/labctl status
+  bash comandos/labctl iniciar 01
+  bash comandos/labctl verificar 01
+  bash comandos/labctl dicas 01
+  bash comandos/labctl restaurar 01
+A área de trabalho fica em ~/linux-learning-lab/atividade-01.
+EOF
+}
+valid_workspace() {
+  [[ -d "\${WORK_DIR}" && ! -L "\${WORK_DIR}" &&
+     -f "\${WORK_DIR}/\${MARKER}" && ! -L "\${WORK_DIR}/\${MARKER}" ]]
+}
+case "\${1:-ajuda}" in
+  ajuda|-h|--help) usage ;;
+  versao|--version) printf 'Linux Learning Lab labctl %s\n' "\${VERSION}" ;;
+  status)
+    if valid_workspace; then
+      printf 'Atividade 01: iniciada\nÁrea de trabalho: %s\n' "\${WORK_DIR}"
+    else
+      printf 'Atividade 01: ainda não iniciada\n'
+    fi
+    ;;
+  iniciar)
+    [[ "\${2:-}" == "01" ]] || { echo "Uso: labctl iniciar 01" >&2; exit 2; }
+    mkdir -p -- "\${LAB_ROOT}"
+    [[ ! -L "\${LAB_ROOT}" ]] || { echo "Erro: diretório-base não pode ser link simbólico." >&2; exit 1; }
+    if [[ -e "\${WORK_DIR}" || -L "\${WORK_DIR}" ]]; then
+      if valid_workspace; then
+        echo "A atividade 01 já foi iniciada. Use 'restaurar 01' para recomeçar."
+        exit 0
+      fi
+      echo "Erro: já existe um caminho não gerenciado em \${WORK_DIR}. Nada foi alterado." >&2
+      exit 1
+    fi
+    mkdir -m 700 -- "\${WORK_DIR}"
+    printf 'workspace=atividade-01\n' > "\${WORK_DIR}/\${MARKER}"
+    chmod 600 "\${WORK_DIR}/\${MARKER}"
+    echo "Atividade 01 preparada em: \${WORK_DIR}"
+    echo "Leia atividades/01-primeiros-passos/README.md para ver as tarefas."
+    ;;
+  verificar)
+    [[ "\${2:-}" == "01" ]] || { echo "Uso: labctl verificar 01" >&2; exit 2; }
+    valid_workspace || { echo "Atividade não iniciada. Execute: bash comandos/labctl iniciar 01" >&2; exit 1; }
+    [[ -f "\${VERIFIER}" ]] || { echo "Verificador não encontrado: \${VERIFIER}" >&2; exit 1; }
+    bash "\${VERIFIER}" "\${WORK_DIR}"
+    ;;
+  dicas)
+    [[ "\${2:-}" == "01" ]] || { echo "Uso: labctl dicas 01" >&2; exit 2; }
+    cat <<'EOF'
+Dicas da atividade 01:
+  1. Use pwd para conferir onde você está.
+  2. Use mkdir para criar diretórios.
+  3. Use touch para criar arquivos.
+  4. Use cp origem destino para copiar um arquivo.
+  5. Use ls -R para conferir a estrutura.
+EOF
+    ;;
+  restaurar)
+    [[ "\${2:-}" == "01" ]] || { echo "Uso: labctl restaurar 01" >&2; exit 2; }
+    if ! valid_workspace; then
+      echo "Nenhuma área de trabalho gerenciada foi encontrada. Nada foi removido."
+      exit 0
+    fi
+    printf 'Isso apagará somente a área da atividade 01 (%s).\n' "\${WORK_DIR}"
+    read -r -p "Deseja continuar? [s/N] " answer
+    case "\${answer}" in
+      s|S|sim|SIM) rm -rf -- "\${WORK_DIR}"; echo "Atividade 01 restaurada." ;;
+      *) echo "Operação cancelada." ;;
+    esac
+    ;;
+  *) echo "Comando desconhecido: $1" >&2; usage; exit 2 ;;
+esac
