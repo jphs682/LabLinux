@@ -31,7 +31,7 @@ A arquitetura técnica está especificada no [ADM-003](docs/ADM-003.md). O model
 
 Na VM, os componentes oficiais ficarão em `/opt/lab/`, os modelos originais em `/opt/lab/modelos/`, as áreas de trabalho em `/home/alunoNN/` e os dados administrativos em `/var/lib/lab/`.
 
-A criação das contas, a instalação protegida, as permissões e as ACL ainda dependem da preparação e validação da VM. A estrutura descrita é o padrão de destino, não uma declaração de que já está operacional.
+A criação das contas, a instalação protegida, as permissões e as ACL ainda dependem da preparação e validação da VM. A escolha entre login com a conta neutra `aluno` ou com contas individuais `alunoNN` permanece pendente (D7 do ADM-003). A estrutura descrita é o padrão de destino, não uma declaração de que já está operacional.
 
 ## Conteúdo didático previsto
 

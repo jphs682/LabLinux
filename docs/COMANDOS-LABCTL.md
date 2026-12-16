@@ -42,7 +42,7 @@ A tabela apresenta a nomenclatura definida para a interface. Os comandos são o 
 
 ## 4. Comandos administrativos
 
-Os comandos administrativos serão destinados ao professor ou ao responsável pela manutenção do laboratório.
+Os comandos administrativos serão destinados ao professor ou ao responsável pela manutenção do laboratório. Os exemplos desta seção representam a interface lógica; quando uma operação exigir privilégios, o próprio `labctl` deverá encaminhá-la ao componente restrito `labctl-root`, conforme ADM-003. O usuário não deverá receber permissão geral de `sudo` nem executar diretamente scripts internos como root.
 
 | Comando definido | Finalidade |
 |---|---|
@@ -60,8 +60,8 @@ A atualização continuará utilizando o verbo `atualizar`, por ser uma palavra 
 
 | Comando definido | Finalidade |
 |---|---|
-| `sudo labctl atualizar` | Consultar e aplicar uma atualização, conforme a implementação. |
-| `labctl atualizar --conferir` | Verificar se existe uma atualização disponível, sem aplicá-la. |
+| `labctl atualizar` | Consultar e aplicar uma atualização, solicitando elevação restrita internamente quando necessário. |
+| `labctl atualizar --conferir` | Verificar se existe uma atualização disponível, sem aplicá-la e sem solicitar elevação. |
 
 A opção `--conferir` substitui a opção anteriormente planejada `--verificar`.
 
@@ -102,6 +102,7 @@ A nomenclatura não substitui a definição de segurança de cada funcionalidade
 - `conferir` deverá avaliar a atividade sem alterar indevidamente os arquivos do participante.
 - `atualizar` deverá preservar os arquivos pessoais, resultados e histórico dos estudantes.
 - Os comandos deverão validar argumentos, caminhos e permissões antes de executar operações.
+- A elevação de privilégios deverá ocorrer internamente por meio do `labctl-root` e da regra restrita de sudoers descrita no ADM-003. Não documentar `sudo labctl` como procedimento normal para o participante.
 - Mensagens de ajuda e erro deverão ser apresentadas em português.
 
 ## 9. Estado de implementação
