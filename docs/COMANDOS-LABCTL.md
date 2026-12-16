@@ -1,7 +1,7 @@
 # Interface de comandos do labctl
 
 **Documento:** DOC-001  
-**Projeto:** Linux Learning Lab  
+**Projeto:** LabLinux  
 **Status:** Padrão de nomenclatura definido para implementação  
 **Linguagem da interface:** Português  
 **Ferramenta:** `labctl` (nome mantido)
@@ -10,7 +10,7 @@
 
 ## 1. Objetivo
 
-Este documento define os nomes oficiais dos comandos da ferramenta própria `labctl`, utilizada para gerenciar as atividades e os recursos do Linux Learning Lab.
+Este documento define os nomes oficiais dos comandos da ferramenta própria `labctl`, utilizada para gerenciar as atividades e os recursos do LabLinux.
 
 A intenção é aproximar a interação com o laboratório da língua portuguesa, tornando os comandos mais claros para estudantes e professores.
 
