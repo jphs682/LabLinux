@@ -163,14 +163,16 @@ LabLinux/
 │   └── glossario.md
 ├── bin/                 # labctl e labctl-root (previstos)
 ├── scripts/             # automações (previstas)
-├── modelos/             # cenários 01 a 20 (previstos)
+├── modelos/
+│   ├── README.md
+│   └── 01/              # modelo inicial do cenário 01 (M2)
 ├── config/              # configurações (previstas)
 ├── testes/              # testes automatizados (previstos)
 └── .github/
     └── workflows/       # integração contínua (prevista)
 ```
 
-A estrutura acima representa a arquitetura aprovada para a próxima etapa. Os diretórios de implementação serão criados conforme o desenvolvimento avançar.
+O modelo-base do cenário 01 já está versionado em `modelos/01/`. A instalação protegida em `/opt/lab/modelos/01/` e a preparação da área de trabalho na VM ainda dependem da configuração do Ubuntu e das próximas etapas. Os demais diretórios de implementação serão criados conforme o desenvolvimento avançar.
 
 ## 📖 Documentação
 
@@ -185,7 +187,7 @@ A estrutura acima representa a arquitetura aprovada para a próxima etapa. Os di
 
 **Versão atual:** planejamento inicial (v0.1.0).
 
-O projeto encontra-se em fase de planejamento e estruturação. A documentação e a arquitetura estão sendo organizadas antes do início da implementação funcional.
+O projeto está em implementação incremental. A documentação inicial foi organizada e o modelo-base do cenário 01 está em preparação; a configuração operacional da VM e os verificadores ainda não foram concluídos.
 
 ### Funcionalidades previstas
 
