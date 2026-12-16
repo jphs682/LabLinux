@@ -18,4 +18,4 @@ Os arquivos com extensão `.jpg` e `.pdf` gerados neste protótipo são arquivos
 
 O modelo deverá ser copiado para `/opt/lab/modelos/01/`, com diretórios e arquivos pertencentes a `root` e permissões de acesso restritas (modo 750 para diretórios e scripts conforme a política definida no ADM-003). A cópia no GitHub é o código-fonte; ela não aplica permissões no sistema Ubuntu.
 
-A área de trabalho `/home/aluno01/` será preparada separadamente. A criação dessa área, a aplicação de proprietário e ACL e a restauração repetível fazem parte da configuração da VM e do gerador, não são executadas pelo repositório remoto.
+A área de trabalho `/home/atividade01/` pertence à conta de atividade `atividade01`. O participante entra na VM como `aluno` e acessa esse ambiente por meio de `labctl iniciar 01`. A criação da conta, a preparação do diretório e a restauração repetível fazem parte da configuração da VM e do gerador, não são executadas pelo repositório remoto.

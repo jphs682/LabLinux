@@ -40,7 +40,7 @@ A tabela apresenta a nomenclatura definida para a interface. Os comandos são o 
 | `labctl historico` | Consultar o histórico de atividades. |
 | `labctl recuperar 01` | Restaurar o estado inicial da atividade 01, conforme as regras de recuperação. |
 
-## 4. Comandos administrativos
+Ao iniciar uma atividade, o participante estará temporariamente na conta correspondente (por exemplo, \`atividade01\`). Os comandos de gerenciamento, como \`conferir\`, \`dicas\` e \`recuperar\`, serão executados a partir da conta neutra \`aluno\`, depois de sair da sessão da atividade com \`exit\`. A conta \`atividadeNN\` não terá privilégios de root nem acesso às demais áreas.\n\n## 4. Comandos administrativos
 
 Os comandos administrativos serão destinados ao professor ou ao responsável pela manutenção do laboratório. Os exemplos desta seção representam a interface lógica; quando uma operação exigir privilégios, o próprio `labctl` deverá encaminhá-la ao componente restrito `labctl-root`, conforme ADM-003. O usuário não deverá receber permissão geral de `sudo` nem executar diretamente scripts internos como root.
 

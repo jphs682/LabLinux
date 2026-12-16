@@ -27,11 +27,11 @@ O ambiente-alvo utiliza Ubuntu Server 24.04 LTS e Oracle VirtualBox. A automaç�
 
 ## Arquitetura planejada
 
-A arquitetura técnica está especificada no [ADM-003](docs/ADM-003.md). O modelo prevê uma conta administrativa `professor`, uma conta neutra `aluno` e contas individuais `aluno01` a `aluno20`.
+A arquitetura técnica está especificada no [ADM-003](docs/ADM-003.md). O participante entra na VM pela conta neutra `aluno`. Cada atividade possui uma conta Linux própria (`atividade01` a `atividade20`), acessada temporariamente por meio do `labctl`. A conta `professor` é destinada à administração.
 
-Na VM, os componentes oficiais ficarão em `/opt/lab/`, os modelos originais em `/opt/lab/modelos/`, as áreas de trabalho em `/home/alunoNN/` e os dados administrativos em `/var/lib/lab/`.
+Na VM, os componentes oficiais ficarão em `/opt/lab/`, os modelos originais em `/opt/lab/modelos/`, os ambientes de atividade em `/home/atividadeNN/` e os dados administrativos em `/var/lib/lab/`.
 
-A criação das contas, a instalação protegida, as permissões e as ACL ainda dependem da preparação e validação da VM. A escolha entre login com a conta neutra `aluno` ou com contas individuais `alunoNN` permanece pendente (D7 do ADM-003). A estrutura descrita é o padrão de destino, não uma declaração de que já está operacional.
+A criação das contas, a instalação protegida, as permissões e a troca controlada de sessão ainda dependem da preparação e validação da VM. O padrão de acesso está definido no ADM-003: login como `aluno` e execução da atividade na conta correspondente `atividadeNN`. A estrutura descrita é o padrão de destino, não uma declaração de que já está operacional.
 
 ## Conteúdo didático previsto
 
@@ -84,7 +84,7 @@ A arquitetura prevê:
 
 O projeto está em implementação incremental. A documentação foi reorganizada e o modelo-base do cenário 01 está versionado em `modelos/01/`, com `cenario.conf`, `criar.sh`, `verificar.sh` (marcador temporário da M4) e `dicas.txt`.
 
-O script de criação do cenário gera arquivos e diretórios no diretório de trabalho atual; ele não prepara sozinho a área do participante. O gerador previsto em M3 ainda deverá validar o cenário, preparar o destino e aplicar as permissões e ACL. O verificador completo será desenvolvido em M4.
+O script de criação do cenário gera arquivos e diretórios no diretório de trabalho atual; ele não prepara sozinho a área do participante. O gerador previsto em M3 ainda deverá validar o cenário, preparar o diretório `/home/atividadeNN/` e aplicar as permissões. O verificador completo será desenvolvido em M4.
 
 **Ainda não foi declarado como concluído:** teste funcional em Ubuntu Server, instalação em `/opt/lab/`, criação das contas, configuração de ACL, verificação automatizada, pontuação persistente e preparação integral da VM.
 
