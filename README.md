@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/jp-cybertech-header.svg" alt="LabLinux — identidade visual Cyber Tech" width="100%">
+</p>
+
 # LabLinux
 
 **Laboratório virtual para aprendizagem prática de comandos e administração básica do Linux.**
