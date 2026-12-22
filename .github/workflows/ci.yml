@@ -35,3 +35,25 @@ jobs:
           output="$(bash comandos/labctl versao)"
           printf '%s\n' "$output"
           [[ "$output" == "LabLinux labctl 0.2.0" ]]
+
+      - name: Testar ciclo da atividade 01
+        run: |
+          export HOME="$RUNNER_TEMP/lablinux-home"
+          mkdir -p "$HOME"
+          bash comandos/labctl iniciar 01
+          if bash comandos/labctl verificar 01; then
+            echo "Falha: cenário novo não deveria estar concluído."
+            exit 1
+          fi
+          bash comandos/labctl status
+          bash comandos/labctl dicas 01
+          work="$HOME/linux-learning-lab/atividade-01"
+          mkdir -p "$work/projeto/imagens" "$work/projeto/documentos" "$work/projeto/anotacoes" "$work/projeto/backup"
+          mv "$work/foto-feira.jpg" "$work/paisagem.jpg" "$work/projeto/imagens/"
+          mv "$work/relatorio.pdf" "$work/resumo.pdf" "$work/projeto/documentos/"
+          mv "$work/anotacoes.txt" "$work/projeto/anotacoes/"
+          mv "$work/rascunhos/ideias.txt" "$work/projeto/anotacoes/ideias.txt"
+          cp "$work/leia-me.txt" "$work/projeto/backup/leia-me.txt"
+          bash comandos/labctl verificar 01
+          printf 's\n' | bash comandos/labctl restaurar 01
+          bash comandos/labctl status
