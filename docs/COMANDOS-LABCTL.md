@@ -2,7 +2,7 @@
 
 **Documento:** DOC-001  
 **Projeto:** LabLinux  
-**Status:** Padrão de nomenclatura definido para implementação  
+**Status:** Nomenclatura oficial e comandos implementados da atividade 01  
 **Linguagem da interface:** Português  
 **Ferramenta:** `labctl` (nome mantido)
 
@@ -10,107 +10,60 @@
 
 ## 1. Objetivo
 
-Este documento define os nomes oficiais dos comandos da ferramenta própria `labctl`, utilizada para gerenciar as atividades e os recursos do LabLinux.
+Este documento define os nomes dos comandos próprios do `labctl` e registra quais funcionalidades estão implementadas no protótipo da atividade 01.
 
-A intenção é aproximar a interação com o laboratório da língua portuguesa, tornando os comandos mais claros para estudantes e professores.
+## 2. Nomenclatura
 
-## 2. Decisão de nomenclatura
+O nome `labctl` será mantido. Os subcomandos próprios priorizam palavras em português. Comandos tradicionais do Linux, como `ls`, `cd`, `pwd`, `mkdir`, `touch`, `cp`, `mv`, `rm`, `cat` e `find`, não serão traduzidos.
 
-O nome principal `labctl` será mantido. Somente os subcomandos e opções que precisarem de tradução serão adaptados.
+## 3. Comandos implementados nesta versão
 
-Os comandos tradicionais do Linux **não serão traduzidos nem substituídos**. Comandos como `ls`, `cd`, `pwd`, `mkdir`, `touch`, `cp`, `mv`, `rm`, `cat`, `find`, `chmod` e `chown` continuarão sendo utilizados normalmente. Eles fazem parte do conteúdo de aprendizagem do projeto.
+Execute os comandos a partir da raiz do repositório:
 
-A tradução se aplica exclusivamente à interface própria do `labctl`.
-
-## 3. Comandos disponíveis ao estudante
-
-A tabela apresenta a nomenclatura definida para a interface. Os comandos são o padrão planejado e não significam que a funcionalidade já esteja implementada.
-
-| Comando definido | Finalidade |
+| Comando | Finalidade |
 |---|---|
-| `labctl ajuda` | Exibir instruções e a lista de comandos. |
-| `labctl situacao` | Consultar a situação atual do laboratório. |
-| `labctl versao` | Exibir a versão instalada do laboratório. |
-| `labctl participantes` | Listar os usuários/participantes cadastrados no ambiente. |
-| `labctl atividades` | Listar as atividades disponíveis. |
-| `labctl iniciar 01` | Preparar ou iniciar a atividade 01 para execução. |
-| `labctl conferir 01` | Executar a conferência dos requisitos da atividade 01. |
-| `labctl dicas 01` | Exibir dicas relacionadas à atividade 01. |
-| `labctl pontuacao` | Consultar a pontuação do participante. |
-| `labctl historico` | Consultar o histórico de atividades. |
-| `labctl recuperar 01` | Restaurar o estado inicial da atividade 01, conforme as regras de recuperação. |
+| `bash comandos/labctl ajuda` | Exibir instruções. |
+| `bash comandos/labctl versao` | Exibir a versão. |
+| `bash comandos/labctl status` | Consultar se a atividade 01 foi iniciada. |
+| `bash comandos/labctl iniciar 01` | Criar a área de trabalho e gerar o cenário inicial. |
+| `bash comandos/labctl dicas 01` | Exibir `modelos/01/dicas.txt`. |
+| `bash comandos/labctl verificar 01` | Conferir os sete critérios do cenário. |
+| `bash comandos/labctl restaurar 01` | Remover, após confirmação, a área gerenciada. |
 
-Ao iniciar uma atividade, o participante estará temporariamente na conta correspondente (por exemplo, \`atividade01\`). Os comandos de gerenciamento, como \`conferir\`, \`dicas\` e \`recuperar\`, serão executados a partir da conta neutra \`aluno\`, depois de sair da sessão da atividade com \`exit\`. A conta \`atividadeNN\` não terá privilégios de root nem acesso às demais áreas.\n\n## 4. Comandos administrativos
+Também são aceitos os aliases `situacao`, `conferir` e `recuperar`.
 
-Os comandos administrativos serão destinados ao professor ou ao responsável pela manutenção do laboratório. Os exemplos desta seção representam a interface lógica; quando uma operação exigir privilégios, o próprio `labctl` deverá encaminhá-la ao componente restrito `labctl-root`, conforme ADM-003. O usuário não deverá receber permissão geral de `sudo` nem executar diretamente scripts internos como root.
+A área de trabalho local é `~/linux-learning-lab/atividade-01`. O protótipo deve ser executado sem privilégios de root. Contas separadas, ACL, pontuação, histórico e preparação da VM pertencem a etapas posteriores.
 
-| Comando definido | Finalidade |
+## 4. Comandos planejados
+
+| Comando | Finalidade |
 |---|---|
-| `labctl professor recuperar-tudo` | Recuperar todas as atividades do laboratório. |
-| `labctl admin criar-atividade 01` | Criar a estrutura de uma nova atividade. |
-| `labctl admin preparar-atividade 01` | Preparar os arquivos e recursos necessários à atividade. |
-| `labctl admin conferir-atividade 01` | Conferir a configuração da atividade. |
-| `labctl admin listar-atividades` | Listar as atividades cadastradas para administração. |
+| `labctl participantes` | Listar participantes. |
+| `labctl atividades` | Listar atividades. |
+| `labctl pontuacao` | Consultar pontuação. |
+| `labctl historico` | Consultar histórico. |
+| `labctl professor recuperar-tudo` | Recuperar todas as atividades com autorização. |
+| `labctl admin criar-atividade 01` | Criar uma atividade. |
+| `labctl admin preparar-atividade 01` | Preparar arquivos e recursos. |
+| `labctl admin conferir-atividade 01` | Conferir configuração. |
+| `labctl atualizar` | Atualizar o laboratório. |
+| `labctl atualizar --conferir` | Consultar atualização sem aplicá-la. |
 
-As operações que exigirem privilégios administrativos deverão respeitar o modelo de permissões do Linux e solicitar elevação com `sudo` somente quando necessário.
+Os comandos desta seção são planejados, não implementados.
 
-## 5. Atualização do laboratório
+## 5. Comportamento
 
-A atualização continuará utilizando o verbo `atualizar`, por ser uma palavra já natural em português.
+- `iniciar 01` executa `modelos/01/criar.sh` dentro da área de trabalho.
+- Uma área já marcada como gerenciada não é sobrescrita ao iniciar novamente.
+- `verificar 01` executa `modelos/01/verificar.sh`, somente para leitura.
+- `dicas 01` lê `modelos/01/dicas.txt`.
+- `restaurar 01` exige confirmação e remove somente a área marcada como gerenciada.
+- Os comandos validam o identificador de atividade aceito pelo protótipo.
 
-| Comando definido | Finalidade |
-|---|---|
-| `labctl atualizar` | Consultar e aplicar uma atualização, solicitando elevação restrita internamente quando necessário. |
-| `labctl atualizar --conferir` | Verificar se existe uma atualização disponível, sem aplicá-la e sem solicitar elevação. |
+## 6. Limites desta versão
 
-A opção `--conferir` substitui a opção anteriormente planejada `--verificar`.
-
-## 6. Correspondência com os nomes anteriores
-
-Esta tabela registra a mudança para evitar divergências entre documentos e futuras implementações.
-
-| Nome anterior | Nome definido |
-|---|---|
-| `labctl status` | `labctl situacao` |
-| `labctl usuarios` | `labctl participantes` |
-| `labctl verificar 01` | `labctl conferir 01` |
-| `labctl restaurar 01` | `labctl recuperar 01` |
-| `labctl professor restaurar-tudo` | `labctl professor recuperar-tudo` |
-| `labctl admin verificar-atividade 01` | `labctl admin conferir-atividade 01` |
-| `labctl atualizar --verificar` | `labctl atualizar --conferir` |
-
-Os demais nomes apresentados neste documento foram mantidos por já serem claros e naturais em português.
-
-## 7. Regras para novos comandos
-
-Ao criar novos comandos para o `labctl`, seguir estas regras:
-
-1. Priorizar palavras em português.
-2. Utilizar nomes curtos, objetivos e fáceis de memorizar.
-3. Manter o mesmo verbo para operações equivalentes em diferentes áreas da ferramenta.
-4. Utilizar hífen para separar palavras em comandos compostos, como `recuperar-tudo`.
-5. Não traduzir comandos nativos do Linux.
-6. Documentar cada novo comando com sua finalidade, argumentos necessários, permissões exigidas e exemplos de uso.
-7. Evitar criar sinônimos diferentes para a mesma operação.
-
-## 8. Comportamento e segurança
-
-A nomenclatura não substitui a definição de segurança de cada funcionalidade. Durante a implementação:
-
-- `recuperar` deverá informar claramente o que será restaurado e quais dados poderão ser afetados.
-- `recuperar-tudo` deverá exigir autorização administrativa e confirmação antes de executar uma operação que possa apagar ou substituir dados.
-- `conferir` deverá avaliar a atividade sem alterar indevidamente os arquivos do participante.
-- `atualizar` deverá preservar os arquivos pessoais, resultados e histórico dos estudantes.
-- Os comandos deverão validar argumentos, caminhos e permissões antes de executar operações.
-- A elevação de privilégios deverá ocorrer internamente por meio do `labctl-root` e da regra restrita de sudoers descrita no ADM-003. Não documentar `sudo labctl` como procedimento normal para o participante.
-- Mensagens de ajuda e erro deverão ser apresentadas em português.
-
-## 9. Estado de implementação
-
-Este documento estabelece o padrão de nomes a ser seguido no desenvolvimento. Enquanto o `labctl` não estiver implementado, os exemplos representam a interface planejada, não comandos já disponíveis no sistema.
-
-Quando a ferramenta for desenvolvida, sua ajuda interna, os testes, os scripts e os demais documentos deverão utilizar exatamente os nomes definidos aqui.
+Esta implementação não cria contas separadas, não configura ACL, não mantém pontuação ou histórico e não prepara uma VM. O diretório de trabalho fica no diretório pessoal do usuário que executa o comando.
 
 ---
 
-**Padrão do projeto:** manter `labctl` e utilizar subcomandos em português, sem modificar os comandos tradicionais do Linux.
+**Padrão:** manter `labctl` e utilizar subcomandos próprios em português, sem modificar os comandos nativos do Linux.

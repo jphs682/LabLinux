@@ -1,68 +1,82 @@
-# Atividade 01 — Primeiros passos no Linux
+# Atividade 01 — Organização de arquivos e diretórios
 
 ## Objetivo
-Praticar navegação, listagem, criação de diretórios e arquivos e cópia de arquivos pelo terminal.
+
+Praticar navegação pelo sistema de arquivos, identificação de arquivos, criação de diretórios, cópia e movimentação de arquivos e conferência da estrutura final.
+
+A especificação oficial do desafio é [Cenário 01](../../docs/CENARIO-01.md).
 
 ## Preparação
+
 Na raiz do repositório, execute:
 
-\`\`\`bash
+```bash
 bash comandos/labctl iniciar 01
-\`\`\`
+bash comandos/labctl status
+```
 
-A área de trabalho será criada em \`~/linux-learning-lab/atividade-01\`. Entre nela:
+O cenário será criado automaticamente em `~/linux-learning-lab/atividade-01`. Entre na área de trabalho e explore o estado inicial:
 
-\`\`\`bash
+```bash
 cd ~/linux-learning-lab/atividade-01
 pwd
 ls -la
-\`\`\`
+find .
+```
+
+Os arquivos com extensão `.jpg` e `.pdf` são arquivos didáticos simulados com conteúdo textual, não imagens ou PDFs reais.
 
 ## Desafio
-Sem usar uma interface gráfica, construa esta estrutura:
 
-\`\`\`text
-atividade-01/
-└── projeto/
-    ├── README.md
-    ├── anotacoes.txt
-    └── backup/
-        └── README.md
-\`\`\`
+Organize os materiais em uma pasta chamada `projeto`, criando nela:
 
-Requisitos:
-1. Criar o diretório \`projeto\`.
-2. Criar os arquivos vazios \`README.md\` e \`anotacoes.txt\` dentro de \`projeto\`.
-3. Criar o diretório \`backup\` dentro de \`projeto\`.
-4. Copiar \`README.md\` para dentro de \`backup\`.
+- `projeto/imagens/`
+- `projeto/documentos/`
+- `projeto/anotacoes/`
+- `projeto/backup/`
+
+Depois, execute as tarefas:
+
+1. Mova `foto-feira.jpg` e `paisagem.jpg` para `projeto/imagens/`.
+2. Mova `relatorio.pdf` e `resumo.pdf` para `projeto/documentos/`.
+3. Mova `anotacoes.txt` e `rascunhos/ideias.txt` para `projeto/anotacoes/`, usando o nome de destino `ideias.txt`.
+4. Copie `leia-me.txt` para `projeto/backup/leia-me.txt`, mantendo o original no local inicial.
+
+Não apague os demais arquivos ou diretórios. A atividade não exige remoção de conteúdo.
 
 ## Comandos que podem ajudar
-- \`pwd\` — mostra o diretório atual.
-- \`ls\` — lista arquivos e diretórios.
-- \`mkdir\` — cria diretórios.
-- \`touch\` — cria arquivos vazios.
-- \`cp\` — copia arquivos.
 
-Tente resolver consultando primeiro a finalidade dos comandos. Se necessário, peça dicas:
+- `pwd` e `ls` — exploram a localização e os itens.
+- `find` — localiza arquivos nas subpastas.
+- `mkdir` — cria diretórios.
+- `mv` — move arquivos.
+- `cp` — copia arquivos.
 
-\`\`\`bash
-bash comandos/labctl dicas 01
-\`\`\`
+## Dicas
 
-## Verificação
 Volte à raiz do repositório e execute:
 
-\`\`\`bash
-bash comandos/labctl verificar 01
-\`\`\`
+```bash
+bash comandos/labctl dicas 01
+```
 
-O verificador confere a estrutura final. Ele não avalia quais comandos foram digitados nem a ordem em que foram executados.
+## Verificação
+
+Depois de concluir, volte à raiz do repositório e execute:
+
+```bash
+bash comandos/labctl verificar 01
+```
+
+O verificador apresenta os sete critérios como `[OK]` ou `[PENDENTE]` e informa o total atendido. Ele avalia o estado final, não o histórico nem a ordem dos comandos, e não altera os arquivos.
 
 ## Recomeçar
-Para apagar somente a área gerenciada desta atividade e começar novamente:
 
-\`\`\`bash
+Para apagar somente a área gerenciada e gerar novamente o cenário inicial:
+
+```bash
 bash comandos/labctl restaurar 01
-\`\`\`
+bash comandos/labctl iniciar 01
+```
 
 A restauração pede confirmação antes de remover os arquivos.

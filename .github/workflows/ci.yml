@@ -1,0 +1,59 @@
+name: CI — atividade 01
+
+on:
+  push:
+    branches: [main, "fix/**", "feature/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validar-atividade-01:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar ShellCheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes shellcheck
+
+      - name: Validar sintaxe Bash
+        run: |
+          bash -n comandos/labctl
+          bash -n modelos/01/criar.sh
+          bash -n modelos/01/verificar.sh
+          bash -n verificadores/01.sh
+
+      - name: Executar ShellCheck
+        run: |
+          shellcheck comandos/labctl modelos/01/criar.sh modelos/01/verificar.sh verificadores/01.sh
+
+      - name: Conferir versão do labctl
+        run: |
+          output="$(bash comandos/labctl versao)"
+          printf '%s\n' "$output"
+          [[ "$output" == "LabLinux labctl 0.2.0" ]]
+
+      - name: Testar ciclo da atividade 01
+        run: |
+          export HOME="$RUNNER_TEMP/lablinux-home"
+          mkdir -p "$HOME"
+          bash comandos/labctl iniciar 01
+          if bash comandos/labctl verificar 01; then
+            echo "Falha: cenário novo não deveria estar concluído."
+            exit 1
+          fi
+          bash comandos/labctl status
+          bash comandos/labctl dicas 01
+          work="$HOME/linux-learning-lab/atividade-01"
+          mkdir -p "$work/projeto/imagens" "$work/projeto/documentos" "$work/projeto/anotacoes" "$work/projeto/backup"
+          mv "$work/foto-feira.jpg" "$work/paisagem.jpg" "$work/projeto/imagens/"
+          mv "$work/relatorio.pdf" "$work/resumo.pdf" "$work/projeto/documentos/"
+          mv "$work/anotacoes.txt" "$work/projeto/anotacoes/"
+          mv "$work/rascunhos/ideias.txt" "$work/projeto/anotacoes/ideias.txt"
+          cp "$work/leia-me.txt" "$work/projeto/backup/leia-me.txt"
+          bash comandos/labctl verificar 01
+          printf 's\n' | bash comandos/labctl restaurar 01
+          bash comandos/labctl status
