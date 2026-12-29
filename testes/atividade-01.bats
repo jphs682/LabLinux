@@ -31,7 +31,7 @@ setup() {
   run bash "$LABCTL" conferir 01
   [ "$status" -eq 1 ]
   [[ "$output" == *"28%"* ]]
-  after="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)""
+  after="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)"
   [ "$before" = "$after" ]
 }
 
