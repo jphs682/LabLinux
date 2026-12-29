@@ -56,7 +56,7 @@ case "${1:-ajuda}" in
     fi
     ;;
   iniciar)
-    require_activity_01 iniciar
+    require_activity_01 iniciar "${2:-}"
     [[ -f "${CREATOR}" ]] || {
       echo "Gerador do cenário 01 não encontrado: ${CREATOR}" >&2
       exit 1
@@ -86,7 +86,7 @@ case "${1:-ajuda}" in
     echo "Consulte atividades/01-primeiros-passos/README.md para ver o desafio."
     ;;
   verificar|conferir)
-    require_activity_01 verificar
+    require_activity_01 verificar "${2:-}"
     valid_workspace || {
       echo "Atividade não iniciada. Execute: bash comandos/labctl iniciar 01" >&2
       exit 1
@@ -98,7 +98,7 @@ case "${1:-ajuda}" in
     bash "${VERIFIER}" "${WORK_DIR}"
     ;;
   dicas)
-    require_activity_01 dicas
+    require_activity_01 dicas "${2:-}"
     [[ -f "${HINTS}" ]] || {
       echo "Arquivo de dicas não encontrado: ${HINTS}" >&2
       exit 1
@@ -106,7 +106,7 @@ case "${1:-ajuda}" in
     cat -- "${HINTS}"
     ;;
   restaurar|recuperar)
-    require_activity_01 restaurar
+    require_activity_01 restaurar "${2:-}"
     if ! valid_workspace; then
       echo "Nenhuma área de trabalho gerenciada foi encontrada. Nada foi removido."
       exit 0
