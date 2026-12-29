@@ -15,7 +15,7 @@ setup() {
 
   run bash "$LABCTL" conferir 01
   [ "$status" -eq 1 ]
-  [[ "$output" == *"0%"* ]]
+  [[ "$output" == *"14%"* ]]
   [[ "$output" == *"FALHA"* ]]
 }
 
@@ -30,7 +30,7 @@ setup() {
   before="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)"
   run bash "$LABCTL" conferir 01
   [ "$status" -eq 1 ]
-  [[ "$output" == *"28%"* ]]
+  [[ "$output" == *"42%"* ]]
   after="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)"
   [ "$before" = "$after" ]
 }
