@@ -27,11 +27,11 @@ setup() {
   mv "$WORK/foto-feira.jpg" "$WORK/paisagem.jpg" "$WORK/projeto/imagens/"
   mv "$WORK/relatorio.pdf" "$WORK/resumo.pdf" "$WORK/projeto/documentos/"
 
-  before="$(find "$WORK" -type f -printf '%P\n' | sort)"
+  before="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)"
   run bash "$LABCTL" conferir 01
   [ "$status" -eq 1 ]
   [[ "$output" == *"28%"* ]]
-  after="$(find "$WORK" -type f -printf '%P\n' | sort)"
+  after="$(find "$WORK" -type f -print0 | sort -z | xargs -0 sha256sum)""
   [ "$before" = "$after" ]
 }
 
