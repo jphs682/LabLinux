@@ -4,15 +4,15 @@ Este diretório reúne os registros formais das decisões de arquitetura do LabL
 
 ## Como utilizar
 
-Cada decisão deverá ser registrada em um arquivo próprio, com identificador sequencial e título descritivo. O registro deve apresentar contexto, decisão, consequências e estado.
+Cada decisão deverá ser registrada em um arquivo próprio, com identificador sequencial e título descritivo. O registro deve apresentar contexto, decisão, consequências e estado. Uma decisão aceita só deve ser substituída por outra ADR que explique o motivo da mudança.
 
 ## Índice
 
 | Identificador | Assunto | Estado |
 |---|---|---|
-| — | Nenhuma decisão formal registrada neste diretório | Aguardando registros |
+| [ADR-001](ADR-001-servidor-no-computador-do-professor.md) | Servidor central hospedado no computador do professor, com VMs independentes dos alunos | **Aceita** |
 
-As diretrizes técnicas atualmente aplicáveis estão nos documentos ADM-001, ADM-002, ADM-003 e DOC-001. Referências antigas a ADR-0002, ADR-0003 e ADR-0006 foram removidas do glossário porque não há registros correspondentes publicados neste diretório.
+As diretrizes técnicas gerais e o plano de implementação permanecem nos documentos ADM-001, ADM-002 e ADM-003. As ADRs registram decisões específicas e seus motivos.
 
 ## Documentos relacionados
 
